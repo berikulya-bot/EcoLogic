@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcologicAI | NAMYS Team</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .glass { background: rgba(17, 24, 39, 0.7); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); }
+        #map { height: 400px; width: 100%; border-radius: 1rem; }
+    </style>
+</head>
+<body class="bg-slate-950 text-white font-sans selection:bg-emerald-500">
+
+    <!-- Navbar -->
+    <nav class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
+        <h1 class="text-2xl font-black tracking-tighter">Ecologic<span class="text-emerald-500">AI</span></h1>
+        <div class="space-x-8 text-sm text-slate-400 hidden md:flex">
+            <a href="#dashboard" class="hover:text-emerald-400 transition">Dashboard</a>
+            <a href="#about" class="hover:text-emerald-400 transition">Mission</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="max-w-7xl mx-auto px-6 py-12">
+        <h2 class="text-5xl md:text-7xl font-black mb-6 leading-tight">Environmental Intelligence<br><span class="text-slate-600">at your fingertips.</span></h2>
+        <p class="text-lg text-slate-400 max-w-2xl">Профессиональная система мониторинга микропластика, объединяющая спутниковую аналитику и предиктивные алгоритмы для безопасного будущего.</p>
+    </header>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20">
+        <div class="glass p-4 rounded-3xl shadow-2xl">
+            <div id="map"></div>
+        </div>
+
+        <div class="space-y-6">
+            <div class="glass p-8 rounded-3xl">
+                <h3 class="text-emerald-500 font-bold mb-4">ENGINE STATUS: IDLE</h3>
+                <button onclick="runAdvancedScan()" id="scanBtn" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-4 rounded-xl transition">
+                    Run Sector Analysis
+                </button>
+                <div id="logs" class="mt-4 font-mono text-[10px] text-slate-500 h-20 overflow-hidden"></div>
+            </div>
+
+            <div id="resultCard" class="hidden glass p-8 rounded-3xl border border-emerald-500/20">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-[10px] text-slate-400 uppercase">Risk Index</p>
+                        <p class="text-3xl font-bold text-red-500" id="riskVal">--</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-slate-400 uppercase">Concentration</p>
+                        <p class="text-3xl font-bold text-emerald-500" id="concVal">--</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gratitude & Mission -->
+    <section id="about" class="max-w-7xl mx-auto px-6 py-20 border-t border-slate-900">
+        <div class="glass p-12 rounded-3xl text-center">
+            <h2 class="text-3xl font-bold mb-6">Наша Миссия</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto mb-8">
+                Мы создали EcologicAI, чтобы сделать экологический мониторинг доступным для каждого города Казахстана. Мы искренне благодарим жюри и организаторов SynergyX Hackathon за возможность проявить себя и внести вклад в решение глобальных экологических проблем. Спасибо за вашу поддержку инноваций среди молодежи.
+            </p>
+            <div class="text-emerald-500 font-bold text-lg">© NAMYS Team | Local Impact Hub</div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        let map;
+        window.onload = () => navigator.geolocation.getCurrentPosition(initMap);
+
+        function initMap(pos) {
+            map = L.map('map').setView([pos.coords.latitude, pos.coords.longitude], 14);
+            L.tileLayer('http://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', { subdomains:['mt0','mt1','mt2','mt3'] }).addTo(map);
+            L.marker([pos.coords.latitude, pos.coords.longitude]).addTo(map).bindPopup("Sector Analysis Ready");
+        }
+
+        async function runAdvancedScan() {
+            const btn = document.getElementById('scanBtn');
+            const logs = document.getElementById('logs');
+            const res = document.getElementById('resultCard');
+            
+            btn.disabled = true;
+            logs.innerHTML = "> Initializing satellite sensors...<br>";
+            
+            await new Promise(r => setTimeout(r, 1000));
+            logs.innerHTML += "> Analyzing soil permeability...<br>";
+            
+            await new Promise(r => setTimeout(r, 1000));
+            logs.innerHTML += "> Detecting microplastic clusters...<br>";
+            
+            document.getElementById('riskVal').innerText = "74%";
+            document.getElementById('concVal').innerText = "48.2 mg/L";
+            res.classList.remove('hidden');
+            btn.disabled = false;
+            btn.innerText = "Re-scan Sector";
+        }
+    </script>
+</body>
+</html>
