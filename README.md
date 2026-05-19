@@ -18,4 +18,4 @@ EcologicAI — это высокотехнологичная платформа 
 - Maps: Leaflet.js
 - Data: OpenStreetMap, Google Satellite Tiles
 
-### Ссылка на работающий прототип:[https://твоя-ссылка-на-netlify.app](Вставь сюда ссылку с Netlify)
+### Ссылка на работающий прототип:[https://eco-logic-kz.netlify.app/]
